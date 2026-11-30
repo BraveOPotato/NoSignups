@@ -3889,17 +3889,17 @@
     },
     {
       "id": "rosint",
-      "name": "Rosint+",
+      "name": "Rosint",
       "description": "Allows you to see deleted reddit posts, private profiles and profile stats (top subreddits, activity heatmap, common words used)",
-      "url": "https://rosintplus.github.io/",
+      "url": "https://rosint.dev",
       "category": "data",
       "tags": [
         "osint",
         "reddit-osint"
       ],
-      "github": "https://github.com/rosintplus/rosintplus.github.io",
+      "github": "https://github.com/zuxu4n/Rosint",
       "license": "MIT",
-      "stars": 15,
+      "stars": 293,
       "addedAt": "2026-07-26",
       "section": "meets-criteria"
     },
