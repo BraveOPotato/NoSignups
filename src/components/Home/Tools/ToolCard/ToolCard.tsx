@@ -1,15 +1,11 @@
 import { useState } from "react";
-import {
-  ExternalIcon,
-  GitHubIcon,
-  StarIcon,
-} from "../../../../constants/icons";
 import { useModal } from "../../../../hooks/useModal";
 import { useReport } from "../../../../hooks/useReport";
 import type { Category, Tool } from "../../../../types";
 import { formatStars } from "../../../../utils/formatters";
 import { highlightMatches } from "../../../../utils/highlight";
 import { Toast } from "../../../Shared/Feedback/Toast/Toast";
+import Svg from "../../../Shared/Svg";
 import s from "./ToolCard.module.css";
 
 interface ToolCardProps {
@@ -83,7 +79,7 @@ export function ToolCard({
                 className={s.cardTitle}
               >
                 {highlightMatches(tool.name, searchKeywords)}
-                <ExternalIcon />
+                <Svg name="external-link" />
               </a>
             </div>
 
@@ -157,7 +153,7 @@ export function ToolCard({
             </span>
             {!!tool.stars && (
               <span className={s.stars}>
-                <StarIcon />
+                <Svg name="sharp-star" />
                 {formatStars(tool.stars)}
               </span>
             )}
@@ -173,7 +169,7 @@ export function ToolCard({
               title={`View ${tool.name} repository on GitHub`}
               aria-label={`View ${tool.name} repository on GitHub`}
             >
-              <GitHubIcon />
+              <Svg name="github" />
               {tool.license ?? "SRC"}
             </a>
           ) : (

@@ -1,5 +1,5 @@
-import { ExternalIcon } from "../../../constants/icons";
 import { useModal } from "../../../hooks/useModal";
+import Svg from "../../Shared/Svg";
 import s from "./Footer.module.css";
 
 export function Footer() {
@@ -29,7 +29,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Report an issue <ExternalIcon />
+              Report an issue <Svg name="external-link" />
             </a>
           </div>
         </div>

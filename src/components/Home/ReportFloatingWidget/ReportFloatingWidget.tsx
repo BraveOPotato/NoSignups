@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { ChatIcon } from "../../../constants/icons";
 import { useModal } from "../../../hooks/useModal";
 import { useReport } from "../../../hooks/useReport";
 import { Toast } from "../../Shared/Feedback/Toast/Toast";
+import Svg from "../../Shared/Svg";
 import s from "./ReportFloatingWidget.module.css";
 
 export function ReportFloatingWidget() {
@@ -45,7 +45,7 @@ function FeedbackButton({
       aria-expanded={clicked}
       data-sticky={clicked}
     >
-      <ChatIcon />
+      <Svg name="comment-dots" />
     </button>
   );
 }
