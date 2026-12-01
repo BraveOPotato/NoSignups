@@ -7,7 +7,7 @@ Every tool added to [NoSignups](https://nosignups.net), newest first.
 - [Museum of Ages](https://museumofages.org) — A digital museum you walk through in the browser: Leonardo da Vinci's last house, 15 machines rebuilt in code, 25 pictures. _(Education)_
 - [Simple Video Player](https://simplevideoplayer.com/) — Plays videos from your computer locally in the browser. _(Media)_
 - [waifu2x](https://www.waifu2x.net/) — An image upscaler and noise reducer. _(Media)_
-- [NTSC](https://web.ntsc.rs/) — it a VHS effect that fakes NTSC _(Design & Graphics)_
+- [NTSC](https://web.ntsc.rs/) — it a VHS effect that fakes NTSC _(Media)_
 - [Edna](https://edna.arslexis.io/) — Integrated AI chat, blocks, markdown, syntax highlighting for 40+ languages (JavaScript, Python, C++, Go, Java, C#, Ruby and more), command palette, programmability. _(Writing & Docs)_
 - [OpenSSL Webterm](https://www.cryptool.org/en/cto/openssl/) — OpenSSL running in browsers, using WebAssembly (Emscripten) + xterm.js + React _(Utilities)_
 
@@ -38,7 +38,6 @@ Every tool added to [NoSignups](https://nosignups.net), newest first.
 ## 2026-09-07
 
 - [OpenCAD Studio](https://www.opencadstudio.com/) — A CAD application built with Rust. 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering _(Productivity)_
-- [CycleCAD](https://cyclecad.com/app/) — Browser-based parametric 3D CAD modeler with AI-powered tools and native Inventor file parsing _(Productivity)_
 - [Chili3D](https://chili3d.com/) — A 3D CAD running entirely in the browser _(Productivity)_
 - [1.tools](https://1.tools/) — A collection of open-source developer tools for everyday tasks - encoders, decoders, generators, converters, and more. _(Development)_
 - [Tiny Image](https://tinyimage.pages.dev/) — Compress, convert, resize, and optimize images & SVGs offline, all in your local browser. No uploads, no limits, no account. _(Utilities)_

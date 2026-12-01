@@ -1,0 +1,108 @@
+.dialog {
+  width: min(720px, 100% - 2rem);
+  max-width: none;
+  max-height: 85vh;
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    8px 8px 0 var(--accent);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.header {
+  padding: 2rem 2rem 0;
+}
+
+.body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 2rem 2rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+.body h3 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 0.6rem 0.4rem;
+  margin-top: 1rem;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+
+.body ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.body li {
+  padding-left: 1rem;
+  position: relative;
+}
+
+.body li::before {
+  content: "›" / "";
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+.body a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.body a:hover {
+  color: var(--accent);
+}
+
+.body em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.loading {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .body {
+    padding: 0 1.25rem 1.25rem;
+  }
+}
+
+button.changelogButton {
+    background-color: var(--surface-2);
+    box-shadow: 3px 3px 0px var(--surface);
+    opacity: 0.6;
+}

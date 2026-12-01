@@ -2,6 +2,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { FALLBACK_REPO_STARS } from "../../../constants/fallbackData";
 import { REPO_URL } from "../../../constants/global";
 import { useModal } from "../../../hooks/useModal";
+import { Changelog } from "../Changelog/Changelog";
 import s from "./Header.module.css";
 
 interface HeaderProps {
@@ -21,6 +22,7 @@ export function Header({ toolCount, categoryCount }: HeaderProps) {
     <>
       <header className={s.header}>
         <div className={s.starsButtonContainer}>
+          <Changelog />
           <a
             className={`${s.starsButton} submit-tool-button `}
             href="https://github.com/BraveOPotato/FckSignups"

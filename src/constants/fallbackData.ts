@@ -234,6 +234,11 @@ export const FALLBACK_DATA: ToolsData = {
 export const DEV_JSON_URL = "../../../tools.json";
 export const PROD_JSON_URL =
   "https://raw.githubusercontent.com/BraveOPotato/FckSignups/refs/heads/main/tools.json";
+export const DEV_CHANGELOG_URL = "/CHANGELOG.md";
+export const PROD_CHANGELOG_URL =
+  "https://raw.githubusercontent.com/BraveOPotato/FckSignups/refs/heads/main/CHANGELOG.md";
+export const CHANGELOG_PAGE_URL =
+  "https://github.com/BraveOPotato/FckSignups/blob/main/CHANGELOG.md";
 export const FALLBACK_REPO_STARS = "4.5k+";
 
 export const DEFAULT_CATEGORY_VALUE = "all";
