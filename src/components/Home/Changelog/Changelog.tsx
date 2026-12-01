@@ -40,7 +40,9 @@ export function Changelog() {
         aria-haspopup="dialog"
         onClick={open}
       >
-        CHANGELOG
+        <svg aria-hidden="true">
+          <use href="/icons-sprite.svg#changelog" />
+        </svg>
       </button>
 
       <dialog
