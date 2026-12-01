@@ -79,7 +79,7 @@ export function ToolCard({
                 className={s.cardTitle}
               >
                 {highlightMatches(tool.name, searchKeywords)}
-                <Svg name="external-link" />
+                <Svg name="external-link" className={s.externalLinkSvg} />
               </a>
             </div>
 

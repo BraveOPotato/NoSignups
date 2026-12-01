@@ -147,13 +147,16 @@
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   letter-spacing: -0.02em;
   transition: color 0.15s;
 }
 
 .cardTitle:hover {
   color: var(--accent);
+}
+
+.cardTitle .externalLinkSvg {
+  margin-left: .5rem;
 }
 
 .cardTitle svg {
