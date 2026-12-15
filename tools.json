@@ -3,61 +3,61 @@
     {
       "id": "productivity",
       "name": "Productivity",
-      "icon": "⚡",
+      "icon": "\u26a1",
       "description": "Get things done without creating accounts"
     },
     {
       "id": "design",
       "name": "Design & Graphics",
-      "icon": "🎨",
+      "icon": "\ud83c\udfa8",
       "description": "Create visuals right in your browser"
     },
     {
       "id": "development",
       "name": "Development",
-      "icon": "💻",
+      "icon": "\ud83d\udcbb",
       "description": "Code, query, and build in the browser"
     },
     {
       "id": "writing",
       "name": "Writing & Docs",
-      "icon": "✍️",
+      "icon": "\u270d\ufe0f",
       "description": "Write, edit, and format text"
     },
     {
       "id": "privacy",
       "name": "Privacy & Security",
-      "icon": "🔒",
+      "icon": "\ud83d\udd12",
       "description": "Protect your data without trusting servers"
     },
     {
       "id": "utilities",
       "name": "Utilities",
-      "icon": "🛠️",
+      "icon": "\ud83d\udee0\ufe0f",
       "description": "Handy one-off tools for everyday tasks"
     },
     {
       "id": "data",
       "name": "Data & Analytics",
-      "icon": "📊",
+      "icon": "\ud83d\udcca",
       "description": "Explore and visualize data locally"
     },
     {
       "id": "media",
       "name": "Media",
-      "icon": "🎬",
+      "icon": "\ud83c\udfac",
       "description": "Edit and create media in-browser"
     },
     {
       "id": "education",
       "name": "Education",
-      "icon": "🎓",
+      "icon": "\ud83c\udf93",
       "description": "Learn and study without creating accounts"
     },
     {
       "id": "lists",
       "name": "Lists",
-      "icon": "📜",
+      "icon": "\ud83d\udcdc",
       "description": "Lists that contain useful information"
     }
   ],
@@ -496,7 +496,7 @@
     {
       "id": "notepad-pwa",
       "name": "Notepad PWA",
-      "description": "📒 An offline capable Notepad PWA",
+      "description": "\ud83d\udcd2 An offline capable Notepad PWA",
       "url": "https://notepad.js.org",
       "category": "writing",
       "tags": [
@@ -514,7 +514,7 @@
     {
       "id": "jspaint",
       "name": "JSPaint",
-      "description": "🎨 Classic MS Paint, ＲＥＶＩＶＥＤ + ✨Extras",
+      "description": "\ud83c\udfa8 Classic MS Paint, \uff32\uff25\uff36\uff29\uff36\uff25\uff24 + \u2728Extras",
       "url": "https://jspaint.app",
       "category": "design",
       "tags": [
@@ -702,7 +702,7 @@
     {
       "id": "cyberchef",
       "name": "CyberChef",
-      "description": "A browser-based “cyber” workbench for encoding, decoding, encryption, compression, hashing, parsing, and data analysis recipes.",
+      "description": "A browser-based \u201ccyber\u201d workbench for encoding, decoding, encryption, compression, hashing, parsing, and data analysis recipes.",
       "url": "https://gchq.github.io/CyberChef/",
       "category": "privacy",
       "tags": [
@@ -2657,9 +2657,9 @@
       "section": "meets-criteria"
     },
     {
-      "id": "universal-résumé-template",
-      "name": "Universal Résumé Template",
-      "description": "Minimal and formal résumé (CV) website template for print, mobile, and desktop",
+      "id": "universal-r\u00e9sum\u00e9-template",
+      "name": "Universal R\u00e9sum\u00e9 Template",
+      "description": "Minimal and formal r\u00e9sum\u00e9 (CV) website template for print, mobile, and desktop",
       "url": "https://universalresume.app/?s=g",
       "category": "writing",
       "tags": [
@@ -3114,7 +3114,7 @@
     {
       "id": "gitfut",
       "name": "GitFut",
-      "description": "Your GitHub, rated out of 99 ⚽",
+      "description": "Your GitHub, rated out of 99 \u26bd",
       "url": "https://gitfut.com/",
       "category": "development",
       "tags": [
@@ -3971,7 +3971,7 @@
     {
       "id": "croc",
       "name": "Croc",
-      "description": "Easily and securely send things from one computer to another 🐊 📦",
+      "description": "Easily and securely send things from one computer to another \ud83d\udc0a \ud83d\udce6",
       "url": "https://getcroc.com/",
       "category": "utilities",
       "tags": [
@@ -4667,6 +4667,25 @@
       "license": "?",
       "stars": 113,
       "addedAt": "2026-10-22",
+      "section": "meets-criteria"
+    },
+    {
+      "id": "thermal-tattoo-stencil-pdf-calibrator",
+      "name": "Tattoo Stencil Online (Thermal Stencil PDF Calibrator)",
+      "description": "Zero-signup browser tattoo stencil converter with 1:1 PostScript 72.0 pt/in calibration and multi-sheet tiling.",
+      "url": "https://tattoostencilonline.com/",
+      "category": "design",
+      "tags": [
+        "tattoo",
+        "stencil",
+        "pdf",
+        "svg",
+        "printing"
+      ],
+      "github": "https://github.com/soler-yang/thermal-tattoo-stencil-pdf-calibrator",
+      "license": "MIT",
+      "stars": 0,
+      "addedAt": "2026-12-15",
       "section": "meets-criteria"
     }
   ]
