@@ -110,7 +110,7 @@ function ModalRenderer({
           </button>
         </header>
 
-        {modalStatus === "idle" ? (
+        {modalStatus === "idle" && (
           <form
             onSubmit={(e) =>
               handleSubmit(e, setModalStatus, modalConfig.submitURL)
@@ -122,7 +122,9 @@ function ModalRenderer({
             {modalInputFields}
             <input type="submit" className="modal-submit-btn" />
           </form>
-        ) : modalStatus === "success" ? (
+        )}
+
+        {modalStatus === "success" && (
           <div className="modal-success">
             <div className="modal-success-icon">✓</div>
             <p className="modal-success-title">TOOL SUBMITTED</p>
@@ -133,13 +135,15 @@ function ModalRenderer({
               CLOSE
             </button>
           </div>
-        ) : modalStatus === "failure" ? (
+        )}
+
+        {modalStatus === "failure" && (
           <p className="modal-error">
             Encountered an error while submitting...
           </p>
-        ) : (
-          <p>Submitting...</p>
         )}
+
+        {modalStatus === "loading" && <p>Submitting...</p>}
       </dialog>
     </div>
   );

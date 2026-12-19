@@ -348,6 +348,10 @@ label:has(+ .modal-input[required])::after {
 	background: rgba(255, 0, 64, 0.06);
 }
 
+.modal-loading {
+	color: #bcbcbc;
+}
+
 .modal-submit-btn {
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
