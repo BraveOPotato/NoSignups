@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { clickedOutside } from "../../utils/events";
 import { fieldsMaker } from "./fieldsMaker";
 import type { ModalConfig } from "./types";
 
@@ -46,7 +47,7 @@ function ModalRenderer({
   const { showModalWithID } = useModal();
   const [modalStatus, setModalStatus] = useState<ModalStatus>("idle");
   const [modalFieldValues, setModalFieldValues] =
-  useState<ModalFieldValues>(initialFieldValues);
+    useState<ModalFieldValues>(initialFieldValues);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -78,7 +79,7 @@ function ModalRenderer({
   }
 
   return (
-    <div className="modal-overlay" onClick={closeModal}>
+    <div className="modal-overlay">
       <dialog
         ref={dialogRef}
         className="modal-panel"
@@ -87,7 +88,7 @@ function ModalRenderer({
           closeModal();
         }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) closeModal();
+          if (clickedOutside(event)) closeModal();
           event.stopPropagation();
         }}
       >
