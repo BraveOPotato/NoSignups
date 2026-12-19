@@ -56,8 +56,13 @@ function ModalRenderer({
     if (!dialog) return;
 
     dialog.showModal();
+    document.body.style.overflow = "hidden";
+
     return () => {
-      if (dialog.open) dialog.close();
+      if (dialog.open) {
+        dialog.close();
+        document.body.style.overflow = "visible";
+      }
     };
   }, []);
 
