@@ -3,6 +3,7 @@ import {
   FormEvent,
   ReactNode,
   useContext,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -45,7 +46,19 @@ function ModalRenderer({
   const { showModalWithID } = useModal();
   const [modalStatus, setModalStatus] = useState<ModalStatus>("idle");
   const [modalFieldValues, setModalFieldValues] =
-    useState<ModalFieldValues>(initialFieldValues);
+  useState<ModalFieldValues>(initialFieldValues);
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, []);
 
   const modalInputFields = fieldsMaker(
     modalConfig,
@@ -66,8 +79,19 @@ function ModalRenderer({
 
   return (
     <div className="modal-overlay" onClick={closeModal}>
-      <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+      <dialog
+        ref={dialogRef}
+        className="modal-panel"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeModal();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeModal();
+          event.stopPropagation();
+        }}
+      >
+        <header className="modal-header">
           <h2 className="modal-title modal-title-accent">
             {modalConfig.modalTitle}
           </h2>
@@ -78,7 +102,8 @@ function ModalRenderer({
           >
             ✕
           </button>
-        </div>
+        </header>
+
         {modalStatus === "idle" ? (
           <form
             onSubmit={(e) =>
@@ -109,7 +134,7 @@ function ModalRenderer({
         ) : (
           <p>Submitting...</p>
         )}
-      </div>
+      </dialog>
     </div>
   );
 }

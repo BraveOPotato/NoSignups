@@ -148,9 +148,6 @@ body::after {
 	background: rgba(0, 0, 0, 0.85);
 	backdrop-filter: blur(4px);
 	z-index: 10000;
-	display: flex;
-	align-items: center;
-	justify-content: center;
 	padding: 1rem;
 	animation: modal-fade-in 0.15s ease;
 }
@@ -166,6 +163,10 @@ body::after {
 }
 
 .modal-panel {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	translate: -50% -50%;
 	background: var(--surface);
 	border: 1px solid var(--border-light);
 	box-shadow:
