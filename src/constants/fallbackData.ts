@@ -239,7 +239,7 @@ export const PROD_CHANGELOG_URL =
   "https://raw.githubusercontent.com/BraveOPotato/FckSignups/refs/heads/main/CHANGELOG.md";
 export const CHANGELOG_PAGE_URL =
   "https://github.com/BraveOPotato/FckSignups/blob/main/CHANGELOG.md";
-export const FALLBACK_REPO_STARS = "4.5k+";
+export const FALLBACK_REPO_STARS = "4.7k+";
 
 export const DEFAULT_CATEGORY_VALUE = "all";
 export const DEFAULT_SORT_VALUE = "stars";

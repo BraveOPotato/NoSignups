@@ -33,6 +33,7 @@
 
 html {
 	scroll-behavior: smooth;
+	scrollbar-gutter: stable;
 }
 
 body {
@@ -148,9 +149,6 @@ body::after {
 	background: rgba(0, 0, 0, 0.85);
 	backdrop-filter: blur(4px);
 	z-index: 10000;
-	display: flex;
-	align-items: center;
-	justify-content: center;
 	padding: 1rem;
 	animation: modal-fade-in 0.15s ease;
 }
@@ -166,6 +164,10 @@ body::after {
 }
 
 .modal-panel {
+	position: fixed;
+	left: 50%;
+	top: 50%;
+	translate: -50% -50%;
 	background: var(--surface);
 	border: 1px solid var(--border-light);
 	box-shadow:
@@ -266,6 +268,8 @@ body::after {
 	letter-spacing: 0.1em;
 	color: var(--text-dim);
 	text-transform: uppercase;
+	width: fit-content;
+	cursor: pointer;
 }
 
 /* God bless AI for this selector */
@@ -344,6 +348,10 @@ label:has(+ .modal-input[required])::after {
 	padding: 0.5rem 0.75rem;
 	border: 1px solid var(--accent);
 	background: rgba(255, 0, 64, 0.06);
+}
+
+.modal-loading {
+	color: #bcbcbc;
 }
 
 .modal-submit-btn {

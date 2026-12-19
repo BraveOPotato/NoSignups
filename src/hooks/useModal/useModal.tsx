@@ -3,9 +3,11 @@ import {
   FormEvent,
   ReactNode,
   useContext,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
+import { clickedOutside } from "../../utils/events";
 import { fieldsMaker } from "./fieldsMaker";
 import type { ModalConfig } from "./types";
 
@@ -47,6 +49,23 @@ function ModalRenderer({
   const [modalFieldValues, setModalFieldValues] =
     useState<ModalFieldValues>(initialFieldValues);
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      if (dialog.open) {
+        dialog.close();
+        document.body.style.overflow = "visible";
+      }
+    };
+  }, []);
+
   const modalInputFields = fieldsMaker(
     modalConfig,
     modalFieldValues,
@@ -65,9 +84,20 @@ function ModalRenderer({
   }
 
   return (
-    <div className="modal-overlay" onClick={closeModal}>
-      <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+    <div className="modal-overlay">
+      <dialog
+        ref={dialogRef}
+        className="modal-panel"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeModal();
+        }}
+        onClick={(event) => {
+          if (clickedOutside(event)) closeModal();
+          event.stopPropagation();
+        }}
+      >
+        <header className="modal-header">
           <h2 className="modal-title modal-title-accent">
             {modalConfig.modalTitle}
           </h2>
@@ -78,8 +108,9 @@ function ModalRenderer({
           >
             ✕
           </button>
-        </div>
-        {modalStatus === "idle" ? (
+        </header>
+
+        {modalStatus === "idle" && (
           <form
             onSubmit={(e) =>
               handleSubmit(e, setModalStatus, modalConfig.submitURL)
@@ -91,7 +122,9 @@ function ModalRenderer({
             {modalInputFields}
             <input type="submit" className="modal-submit-btn" />
           </form>
-        ) : modalStatus === "success" ? (
+        )}
+
+        {modalStatus === "success" && (
           <div className="modal-success">
             <div className="modal-success-icon">✓</div>
             <p className="modal-success-title">TOOL SUBMITTED</p>
@@ -102,14 +135,16 @@ function ModalRenderer({
               CLOSE
             </button>
           </div>
-        ) : modalStatus === "failure" ? (
+        )}
+
+        {modalStatus === "failure" && (
           <p className="modal-error">
             Encountered an error while submitting...
           </p>
-        ) : (
-          <p>Submitting...</p>
         )}
-      </div>
+
+        {modalStatus === "loading" && <p>Submitting...</p>}
+      </dialog>
     </div>
   );
 }
