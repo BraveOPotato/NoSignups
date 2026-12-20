@@ -4668,6 +4668,22 @@
       "stars": 113,
       "addedAt": "2026-10-22",
       "section": "meets-criteria"
+    },
+    {
+      "id": "facial-geometry-ratios",
+      "name": "Facial Geometry Ratios",
+      "description": "Zero-upload browser calculator for facial thirds, golden ratio phi, HVID 11.7 mm scale, and OKLab color math.",
+      "url": "https://soler-yang.github.io/facial-geometry-ratios/",
+      "category": "utilities",
+      "tags": [
+        "calculator",
+        "color",
+        "geometry",
+        "oklab",
+        "privacy"
+      ],
+      "github": "https://github.com/soler-yang/facial-geometry-ratios",
+      "license": "MIT"
     }
   ]
 }
