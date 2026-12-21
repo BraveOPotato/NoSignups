@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { Category, SortOption, Tool } from "../../../types";
 import s from "./ToolFilters.module.css";
+import Svg from "../../Shared/Svg";
 
 interface ToolFiltersProps {
   categories: Category[];
@@ -63,9 +64,7 @@ export function ToolFilters({
             onClick={handleClearInput}
             aria-label="Clear search input"
           >
-            <svg aria-hidden="true">
-              <use href="/icons-sprite.svg#x-mark" />
-            </svg>
+            <Svg name="x-mark" />
           </button>
         </div>
 
