@@ -4,24 +4,28 @@ import {
   DEV_CHANGELOG_URL,
   PROD_CHANGELOG_URL,
 } from "../../../constants/fallbackData";
+import { fetchChangelog } from "../../../utils/changelog";
 import { renderMarkdown } from "../../../utils/markdown";
 import s from "./Changelog.module.css";
-import { fetchChangelog } from "../../../utils/changelog";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 export function Changelog() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [markdown, setMarkdown] = useState("");
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   async function open() {
     dialogRef.current?.showModal();
     if (status === "success" || status === "loading") return;
 
     setStatus("loading");
+
     // Fetched like tools.json, so it is current as soon as a TSR lands on main.
-    let text = import.meta.env.DEV ? await fetchChangelog(DEV_CHANGELOG_URL) : null;
+    let text = import.meta.env.DEV
+      ? await fetchChangelog(DEV_CHANGELOG_URL)
+      : null;
     text ??= await fetchChangelog(PROD_CHANGELOG_URL);
 
     if (text === null) return setStatus("error");
@@ -50,7 +54,6 @@ export function Changelog() {
         ref={dialogRef}
         className={s.dialog}
         aria-labelledby="changelog-title"
-        // Clicks on the backdrop land on the <dialog> itself.
         onClick={(event) => event.target === event.currentTarget && close()}
       >
         <header className={`modal-header ${s.header}`}>
@@ -68,19 +71,23 @@ export function Changelog() {
         </header>
 
         <div className={s.body} aria-busy={status === "loading"}>
-          {status === "success" ? (
-            renderMarkdown(markdown)
-          ) : status === "error" ? (
+          {status === "success" && renderMarkdown(markdown)}
+
+          {status === "error" && (
             <p className="modal-error">
               Couldn't load the changelog.{" "}
-              <a href={CHANGELOG_PAGE_URL} target="_blank" rel="noopener noreferrer">
+              <a
+                href={CHANGELOG_PAGE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Read it on GitHub
               </a>
               .
             </p>
-          ) : (
-            <p className={s.loading}>Loading…</p>
           )}
+
+          {status === "loading" && <p className={s.loading}>Loading…</p>}
         </div>
       </dialog>
     </>
