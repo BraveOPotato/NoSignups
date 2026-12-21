@@ -1,5 +1,3 @@
-# Changelog
-
 Every tool added to [NoSignups](https://nosignups.net), newest first.
 
 ## 2026-10-22
