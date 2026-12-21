@@ -4668,6 +4668,60 @@
       "stars": 113,
       "addedAt": "2026-10-22",
       "section": "meets-criteria"
+    },
+    {
+      "id": "tarbloom",
+      "name": "Tarbloom",
+      "description": "Compare two npm tarballs locally to spot missing entry files, dropped exports and package size changes before publishing",
+      "url": "https://jintkim12.github.io/tarbloom/",
+      "category": "development",
+      "tags": [
+        "npm",
+        "javascript",
+        "typescript",
+        "diff",
+        "offline"
+      ],
+      "github": "https://github.com/jintkim12/tarbloom",
+      "license": "MIT",
+      "stars": 0,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "key-signature-finder",
+      "name": "Key Signature Finder",
+      "description": "Name the major and relative minor keys for all 15 signatures, reveal both scales, and copy a practice card",
+      "url": "https://copysprig.com/downloads/key-signatures.html",
+      "category": "media",
+      "tags": [
+        "music",
+        "music-theory",
+        "piano",
+        "flashcards"
+      ],
+      "github": "https://github.com/ariel-hi/music-key-cards",
+      "license": "MIT",
+      "stars": 0,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "redactdock",
+      "name": "RedactDock",
+      "description": "Browser-local PDF redaction for bank statements, IDs, and contracts: files never leave the device",
+      "url": "https://redactdock.104-248-122-142.sslip.io/app",
+      "category": "privacy",
+      "tags": [
+        "pdf",
+        "redaction",
+        "privacy",
+        "document",
+        "bank-statement",
+        "browser-only"
+      ],
+      "github": "https://github.com/OwenSutka/redactdock",
+      "license": "MIT",
+      "stars": 0,
+      "addedAt": "2026-12-21"
     }
   ]
 }
