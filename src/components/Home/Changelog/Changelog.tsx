@@ -4,14 +4,13 @@ import {
   DEV_CHANGELOG_URL,
   PROD_CHANGELOG_URL,
 } from "../../../constants/fallbackData";
+import type { LoadStatus } from "../../../types";
 import { fetchChangelog } from "../../../utils/changelog";
 import { renderMarkdown } from "../../../utils/markdown";
 import s from "./Changelog.module.css";
 
-type Status = "idle" | "loading" | "success" | "error";
-
 export function Changelog() {
-  const [status, setStatus] = useState<Status>("idle");
+  const [status, setStatus] = useState<LoadStatus>("idle");
   const [markdown, setMarkdown] = useState("");
 
   const dialogRef = useRef<HTMLDialogElement>(null);
