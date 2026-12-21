@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import s from "./ScrollToTopButton.module.css";
+import Svg from "../../Svg";
 
 export function ScrollToTopButton() {
   const [isVisible, setIsVisible] = useState(false);
@@ -55,9 +56,7 @@ export function ScrollToTopButton() {
       aria-label="Scroll to top"
       title="Scroll to top"
     >
-      <svg aria-hidden="true">
-        <use href="/icons-sprite.svg#arrow-up" />
-      </svg>
+      <Svg name="arrow-up" />
     </button>
   );
 }

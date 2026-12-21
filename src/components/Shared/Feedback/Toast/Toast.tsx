@@ -1,3 +1,4 @@
+import Svg from "../../Svg";
 import s from "./Toast.module.css";
 
 interface ToastProps {
@@ -10,9 +11,7 @@ export function Toast({ innerText, onExit }: ToastProps) {
     <div className={s.toastContainer}>
       <p>{innerText}</p>
       <button type="button" onClick={onExit} className={s.closeToastButton}>
-        <svg aria-hidden="true">
-          <use href="/icons-sprite.svg#x-mark" />
-        </svg>
+        <Svg name="x-mark" />
       </button>
     </div>
   );

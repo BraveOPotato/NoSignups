@@ -6,6 +6,7 @@ import {
 } from "../../../constants/fallbackData";
 import { renderMarkdown } from "../../../utils/markdown";
 import s from "./Changelog.module.css";
+import Svg from "../../Shared/Svg";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -40,9 +41,7 @@ export function Changelog() {
         aria-haspopup="dialog"
         onClick={open}
       >
-        <svg aria-hidden="true">
-          <use href="/icons-sprite.svg#changelog" />
-        </svg>
+        <Svg name="changelog" />
       </button>
 
       <dialog

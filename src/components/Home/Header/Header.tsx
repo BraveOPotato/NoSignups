@@ -4,6 +4,7 @@ import { REPO_URL } from "../../../constants/global";
 import { useModal } from "../../../hooks/useModal";
 import { Changelog } from "../Changelog/Changelog";
 import s from "./Header.module.css";
+import Svg from "../../Shared/Svg";
 
 interface HeaderProps {
   toolCount: number;
@@ -31,9 +32,7 @@ export function Header({ toolCount, categoryCount }: HeaderProps) {
             aria-label={`GitHub repository, current stars: ${starsCount}`}
           >
             {starsCount}
-            <svg aria-hidden="true">
-              <use href="/icons-sprite.svg#solid-star" />
-            </svg>
+          <Svg name="solid-star" />
           </a>
         </div>
         <div className={s.headerGrid}>
