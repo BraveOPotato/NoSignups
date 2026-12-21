@@ -4668,6 +4668,26 @@
       "stars": 113,
       "addedAt": "2026-10-22",
       "section": "meets-criteria"
+    },
+    {
+      "id": "redactdock",
+      "name": "RedactDock",
+      "description": "Browser-local PDF redaction: draw black boxes, auto-detect sensitive data with optional Pro, and export a flattened PDF that stays on your device.",
+      "url": "https://redactdock.104-248-122-142.sslip.io/app",
+      "category": "privacy",
+      "tags": [
+        "pdf",
+        "redaction",
+        "privacy",
+        "documents",
+        "offline",
+        "pwa"
+      ],
+      "github": "https://github.com/OwenSutka/redactdock",
+      "license": "MIT",
+      "stars": 0,
+      "addedAt": "2026-12-21",
+      "section": "meets-criteria"
     }
   ]
 }
