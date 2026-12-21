@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
+import type { LoadStatus } from "../../types";
 import { fieldsMaker } from "./fieldsMaker";
 import type { ModalConfig } from "./types";
 
@@ -31,8 +32,6 @@ export function useModal() {
   return context;
 }
 
-type ModalStatus = "idle" | "loading" | "success" | "failure";
-
 function ModalRenderer({
   modalConfig,
   initialFieldValues,
@@ -43,7 +42,7 @@ function ModalRenderer({
   saveFieldValues: (modalId: string, values: ModalFieldValues) => void;
 }) {
   const { showModalWithID } = useModal();
-  const [modalStatus, setModalStatus] = useState<ModalStatus>("idle");
+  const [modalStatus, setModalStatus] = useState<LoadStatus>("idle");
   const [modalFieldValues, setModalFieldValues] =
     useState<ModalFieldValues>(initialFieldValues);
 
@@ -102,7 +101,7 @@ function ModalRenderer({
               CLOSE
             </button>
           </div>
-        ) : modalStatus === "failure" ? (
+        ) : modalStatus === "error" ? (
           <p className="modal-error">
             Encountered an error while submitting...
           </p>
@@ -177,7 +176,7 @@ export function ModalProvider({
 
 async function handleSubmit(
   e: FormEvent,
-  setModalStatus: (status: ModalStatus) => void,
+  setModalStatus: (status: LoadStatus) => void,
   submitURL: string,
 ) {
   e.preventDefault();
@@ -191,5 +190,5 @@ async function handleSubmit(
     body: JSON.stringify(formProps),
   });
 
-  response.ok ? setModalStatus("success") : setModalStatus("failure");
+  response.ok ? setModalStatus("success") : setModalStatus("error");
 }
