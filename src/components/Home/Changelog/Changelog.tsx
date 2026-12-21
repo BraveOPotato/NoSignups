@@ -52,7 +52,7 @@ export function Changelog() {
         // Clicks on the backdrop land on the <dialog> itself.
         onClick={(event) => event.target === event.currentTarget && close()}
       >
-        <div className={`modal-header ${s.header}`}>
+        <header className={`modal-header ${s.header}`}>
           <h2 id="changelog-title" className="modal-title">
             CHANGELOG
           </h2>
@@ -64,7 +64,7 @@ export function Changelog() {
           >
             ✕
           </button>
-        </div>
+        </header>
 
         <div className={s.body} aria-busy={status === "loading"}>
           {status === "success" ? (
