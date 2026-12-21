@@ -2,6 +2,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { FALLBACK_REPO_STARS } from "../../../constants/fallbackData";
 import { REPO_URL } from "../../../constants/global";
 import { useModal } from "../../../hooks/useModal";
+import { formatStars } from "../../../utils/formatters";
 import { Changelog } from "../Changelog/Changelog";
 import s from "./Header.module.css";
 
@@ -12,7 +13,12 @@ interface HeaderProps {
 
 export function Header({ toolCount, categoryCount }: HeaderProps) {
   const { showModalWithID } = useModal();
-  const [starsCount, setStarsCount] = useState("????");
+  const [starsCount, setStarsCount] = useState(FALLBACK_REPO_STARS);
+
+  const formattedStars =
+    starsCount === FALLBACK_REPO_STARS
+      ? FALLBACK_REPO_STARS
+      : formatStars(+starsCount);
 
   useEffect(() => {
     setRepoStars(setStarsCount);
@@ -28,9 +34,9 @@ export function Header({ toolCount, categoryCount }: HeaderProps) {
             href="https://github.com/BraveOPotato/FckSignups"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`GitHub repository, current stars: ${starsCount}`}
+            aria-label={`GitHub repository, current stars: ${formattedStars}`}
           >
-            {starsCount}
+            {formattedStars}
             <svg aria-hidden="true">
               <use href="/icons-sprite.svg#solid-star" />
             </svg>
@@ -51,11 +57,11 @@ export function Header({ toolCount, categoryCount }: HeaderProps) {
                 Open Source Tools. No Signups. Right in your browser
               </p>
               <p className={s.taglineSub}>
-                Ever tried using a simple tool, just for it to have the audacity to ask
-                you for a signup? Ever rolled your eyes at signup screens? If yes,
-                this should help you out! A reviewed list of no-signup tools
-                that work instantly in your browser. Now say it with me: no
-                signups!
+                Ever tried using a simple tool, just for it to have the audacity
+                to ask you for a signup? Ever rolled your eyes at signup
+                screens? If yes, this should help you out! A reviewed list of
+                no-signup tools that work instantly in your browser. Now say it
+                with me: no signups!
               </p>
             </div>
           </div>
