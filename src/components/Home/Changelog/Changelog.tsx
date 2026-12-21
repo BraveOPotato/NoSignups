@@ -6,6 +6,7 @@ import {
 } from "../../../constants/fallbackData";
 import { renderMarkdown } from "../../../utils/markdown";
 import s from "./Changelog.module.css";
+import { fetchChangelog } from "../../../utils/changelog";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -20,8 +21,8 @@ export function Changelog() {
 
     setStatus("loading");
     // Fetched like tools.json, so it is current as soon as a TSR lands on main.
-    let text = import.meta.env.DEV ? await loadChangelog(DEV_CHANGELOG_URL) : null;
-    text ??= await loadChangelog(PROD_CHANGELOG_URL);
+    let text = import.meta.env.DEV ? await fetchChangelog(DEV_CHANGELOG_URL) : null;
+    text ??= await fetchChangelog(PROD_CHANGELOG_URL);
 
     if (text === null) return setStatus("error");
 
@@ -84,15 +85,4 @@ export function Changelog() {
       </dialog>
     </>
   );
-}
-
-async function loadChangelog(url: string): Promise<string | null> {
-  try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`Failed to get the changelog from ${url}`);
-    return await res.text();
-  } catch (err) {
-    console.error(`Couldn't load the changelog from: ${url}`, err);
-    return null;
-  }
 }
