@@ -4668,6 +4668,23 @@
       "stars": 113,
       "addedAt": "2026-10-22",
       "section": "meets-criteria"
+    },
+    {
+      "id": "anriku-wgsl-viewer",
+      "name": "Anriku WGSL viewer",
+      "description": "Read, copy or download the 15 WGSL shaders used to draw the clouds and lightning on Anriku's homepage",
+      "url": "https://anriku-ventures.github.io/webgpu-storm-clouds/?shader=storm-cloud",
+      "category": "development",
+      "tags": [
+        "webgpu",
+        "wgsl",
+        "shaders",
+        "graphics"
+      ],
+      "github": "https://github.com/anriku-ventures/webgpu-storm-clouds",
+      "license": "MIT",
+      "stars": 2,
+      "addedAt": "2026-12-21"
     }
   ]
 }
