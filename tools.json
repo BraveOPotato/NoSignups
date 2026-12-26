@@ -4668,6 +4668,23 @@
       "stars": 113,
       "addedAt": "2026-10-22",
       "section": "meets-criteria"
+    },
+    {
+      "id": "printable-trivia-answer-sheets",
+      "name": "Printable Trivia Answer Sheet Generator",
+      "description": "Client-side, ink-saving US Letter & A4 trivia team answer sheet and 16-team host score grid generator with HTML export and zero login.",
+      "url": "https://buzzerdeck.github.io/printable-trivia-answer-sheets/",
+      "category": "education",
+      "tags": [
+        "trivia",
+        "printable",
+        "print",
+        "offline",
+        "open-source"
+      ],
+      "github": "https://github.com/buzzerdeck/printable-trivia-answer-sheets",
+      "license": "MIT",
+      "addedAt": "2026-12-26"
     }
   ]
 }
